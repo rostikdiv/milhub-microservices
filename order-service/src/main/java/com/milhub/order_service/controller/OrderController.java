@@ -27,8 +27,6 @@ import java.util.UUID;
 public class OrderController {
 
     private final OrderService orderService;
-    // private final com.milhub.order_service.service.ReturnService returnService;
-    // // Removed
 
     /**
      * Cancels an order by its ID.
