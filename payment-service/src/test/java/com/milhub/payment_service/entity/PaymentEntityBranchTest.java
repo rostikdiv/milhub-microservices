@@ -111,11 +111,12 @@ class PaymentEntityBranchTest {
         assertEquals("SUCCESS", txDto.status());
         assertEquals(now, txDto.createdAt());
 
-        PaymentRequestDTO reqDto = new PaymentRequestDTO(orderId, userId, BigDecimal.TEN, "key");
+        PaymentRequestDTO reqDto = new PaymentRequestDTO(orderId, userId, BigDecimal.TEN, "key", "buyer@milhub.ua");
         assertEquals(orderId, reqDto.orderId());
         assertEquals(userId, reqDto.userId());
         assertEquals(BigDecimal.TEN, reqDto.amount());
         assertEquals("key", reqDto.idempotencyKey());
+        assertEquals("buyer@milhub.ua", reqDto.userEmail());
 
         PaymentResponseDTO resDto = new PaymentResponseDTO(id, "SUCCESS", "http://pay");
         assertEquals(id, resDto.transactionId());

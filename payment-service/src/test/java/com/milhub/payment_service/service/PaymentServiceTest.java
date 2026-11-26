@@ -52,7 +52,8 @@ class PaymentServiceTest {
                 orderId,
                 UUID.randomUUID(),
                 BigDecimal.valueOf(100.00),
-                "idem-key-" + UUID.randomUUID()
+                "idem-key-" + UUID.randomUUID(),
+                "buyer@milhub.ua"
         );
         PaymentResponseDTO response = paymentService.initPayment(request);
         transactionId = response.transactionId();

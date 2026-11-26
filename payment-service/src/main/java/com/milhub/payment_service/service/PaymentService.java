@@ -76,6 +76,7 @@ public class PaymentService {
         Transaction transaction = Transaction.builder()
                 .orderId(request.orderId())
                 .userId(request.userId())
+                .userEmail(request.userEmail())
                 .amount(request.amount())
                 .status(TransactionStatus.PENDING)
                 .provider("MOCK_PAY")
@@ -121,7 +122,7 @@ public class PaymentService {
 
             PaymentSuccessEventDTO event = new PaymentSuccessEventDTO(
                     transaction.getOrderId(),
-                    "user@placeholder.com", // Fetch from context or User Service in production
+                    transaction.getUserEmail(),
                     transaction.getAmount());
             eventPublisher.publishEvent(event);
             log.info("✅ Payment confirmed for transaction {}", transactionId);
@@ -155,6 +156,7 @@ public class PaymentService {
         Transaction refundTransaction = Transaction.builder()
                 .orderId(orderId)
                 .userId(originalTx.getUserId())
+                .userEmail(originalTx.getUserEmail())
                 .amount(amount.negate())
                 .status(TransactionStatus.REFUNDED)
                 .provider("MOCK_PAY")

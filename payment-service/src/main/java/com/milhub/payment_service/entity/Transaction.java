@@ -35,6 +35,10 @@ public class Transaction {
     @ToString.Include
     private UUID userId;
 
+    @Column(name = "user_email")
+    @ToString.Include
+    private String userEmail;
+
     @Column(nullable = false)
     @ToString.Include
     private BigDecimal amount;

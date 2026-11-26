@@ -87,7 +87,7 @@ class PaymentServiceUnitTest {
     @Test
     void testInitPayment_WithExistingIdempotencyKey_ReturnsExisting() {
         String idemKey = "idem-key-100";
-        PaymentRequestDTO request = new PaymentRequestDTO(orderId, userId, BigDecimal.valueOf(200), idemKey);
+        PaymentRequestDTO request = new PaymentRequestDTO(orderId, userId, BigDecimal.valueOf(200), idemKey, "buyer@milhub.ua");
 
         Transaction existingTx = Transaction.builder()
                 .id(transactionId)
@@ -111,7 +111,7 @@ class PaymentServiceUnitTest {
     @Test
     void testInitPayment_NewPayment_Success() {
         String idemKey = "idem-key-200";
-        PaymentRequestDTO request = new PaymentRequestDTO(orderId, userId, BigDecimal.valueOf(300), idemKey);
+        PaymentRequestDTO request = new PaymentRequestDTO(orderId, userId, BigDecimal.valueOf(300), idemKey, "buyer@milhub.ua");
 
         when(repository.findByIdempotencyKey(idemKey)).thenReturn(Optional.empty());
         when(repository.findByOrderId(orderId)).thenReturn(Optional.of(mock(Transaction.class))); // covers warning branch
@@ -131,7 +131,7 @@ class PaymentServiceUnitTest {
 
     @Test
     void testInitPayment_NullIdempotencyKey_Success() {
-        PaymentRequestDTO request = new PaymentRequestDTO(orderId, userId, BigDecimal.valueOf(150), null);
+        PaymentRequestDTO request = new PaymentRequestDTO(orderId, userId, BigDecimal.valueOf(150), null, "buyer@milhub.ua");
 
         when(repository.findByOrderId(orderId)).thenReturn(Optional.empty());
         when(repository.saveAndFlush(any(Transaction.class))).thenAnswer(i -> {
@@ -151,7 +151,7 @@ class PaymentServiceUnitTest {
     @Test
     void testInitPayment_ConcurrentDataIntegrityViolation_SuccessRecovery() {
         String idemKey = "idem-key-concurrent";
-        PaymentRequestDTO request = new PaymentRequestDTO(orderId, userId, BigDecimal.valueOf(400), idemKey);
+        PaymentRequestDTO request = new PaymentRequestDTO(orderId, userId, BigDecimal.valueOf(400), idemKey, "buyer@milhub.ua");
 
         when(repository.findByIdempotencyKey(idemKey)).thenReturn(Optional.empty());
         when(repository.findByOrderId(orderId)).thenReturn(Optional.empty());
@@ -177,7 +177,7 @@ class PaymentServiceUnitTest {
     @Test
     void testInitPayment_ConcurrentDataIntegrityViolation_RecoveryFails_ThrowsIllegalState() {
         String idemKey = "idem-key-fail";
-        PaymentRequestDTO request = new PaymentRequestDTO(orderId, userId, BigDecimal.valueOf(400), idemKey);
+        PaymentRequestDTO request = new PaymentRequestDTO(orderId, userId, BigDecimal.valueOf(400), idemKey, "buyer@milhub.ua");
 
         when(repository.findByIdempotencyKey(idemKey)).thenReturn(Optional.empty());
         when(repository.findByOrderId(orderId)).thenReturn(Optional.empty());
@@ -215,6 +215,7 @@ class PaymentServiceUnitTest {
         Transaction tx = Transaction.builder()
                 .id(transactionId)
                 .orderId(orderId)
+                .userEmail("buyer@milhub.ua")
                 .amount(BigDecimal.valueOf(250))
                 .status(TransactionStatus.PENDING)
                 .build();
@@ -225,7 +226,7 @@ class PaymentServiceUnitTest {
 
         assertEquals(TransactionStatus.SUCCESS, tx.getStatus());
         verify(repository, times(1)).save(tx);
-        verify(eventPublisher, times(1)).publishEvent(any(PaymentSuccessEventDTO.class));
+        verify(eventPublisher, times(1)).publishEvent(new PaymentSuccessEventDTO(orderId, "buyer@milhub.ua", BigDecimal.valueOf(250)));
     }
 
     @Test

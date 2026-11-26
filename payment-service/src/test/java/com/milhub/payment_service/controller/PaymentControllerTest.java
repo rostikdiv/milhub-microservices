@@ -53,7 +53,7 @@ class PaymentControllerTest {
 
     @Test
     void testInitPayment() throws Exception {
-        PaymentRequestDTO req = new PaymentRequestDTO(orderId, UUID.randomUUID(), BigDecimal.valueOf(100), "idem-key-1");
+        PaymentRequestDTO req = new PaymentRequestDTO(orderId, UUID.randomUUID(), BigDecimal.valueOf(100), "idem-key-1", "buyer@milhub.ua");
         PaymentResponseDTO res = new PaymentResponseDTO(transactionId, "PENDING", "http://mock-url");
 
         when(paymentService.initPayment(any(PaymentRequestDTO.class))).thenReturn(res);
