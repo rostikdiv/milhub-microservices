@@ -324,9 +324,10 @@ class OrderConfigAndEntityBranchTest {
         assertEquals("Seller Name", sellerDTO.companyName());
         assertTrue(sellerDTO.isVerified());
 
-        PaymentRequestDTO payReq = new PaymentRequestDTO(uuid, uuid, BigDecimal.TEN, "PAY_ORDER_" + uuid);
+        PaymentRequestDTO payReq = new PaymentRequestDTO(uuid, uuid, BigDecimal.TEN, "PAY_ORDER_" + uuid, "buyer@milhub.ua");
         assertEquals(BigDecimal.TEN, payReq.amount());
         assertEquals("PAY_ORDER_" + uuid, payReq.idempotencyKey());
+        assertEquals("buyer@milhub.ua", payReq.userEmail());
 
         PaymentResponseDTO payRes = new PaymentResponseDTO(uuid, "PAID", "http://pay");
         assertEquals("PAID", payRes.status());

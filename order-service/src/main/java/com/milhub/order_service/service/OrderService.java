@@ -207,7 +207,8 @@ public class OrderService {
                     order.getId(),
                     userId,
                     totalOrderPrice,
-                    "PAY_ORDER_" + order.getId());
+                    "PAY_ORDER_" + order.getId(),
+                    userEmail);
 
             return paymentIntegrationService.initPayment(paymentRequest);
 

@@ -10,5 +10,6 @@ public record PaymentRequestDTO(
                 UUID orderId,
                 UUID userId,
                 BigDecimal amount,
-                String idempotencyKey) {
+                String idempotencyKey,
+                String userEmail) {
 }
