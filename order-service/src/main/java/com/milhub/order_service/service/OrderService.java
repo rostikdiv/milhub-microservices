@@ -21,7 +21,6 @@ import com.milhub.order_service.repository.OrderRepository;
 import com.milhub.order_service.security.UserContextService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -51,10 +50,6 @@ public class OrderService {
     private final InventoryIntegrationService inventoryIntegrationService;
     private final java.util.List<com.milhub.order_service.service.strategy.OrderStatusStrategy> statusStrategies;
     private final com.milhub.order_service.service.strategy.DefaultOrderStatusStrategy defaultStatusStrategy;
-
-    @org.springframework.context.annotation.Lazy
-    @Autowired
-    private OrderService self;
 
     @Transactional
     public PaymentResponseDTO createOrder(OrderRequestDTO request) {
@@ -517,7 +512,7 @@ public class OrderService {
         }
 
         log.info("Order {} cancelled by user {}. Reason: {}", orderId, userId, reason);
-        self.updateOrderStatus(order, OrderStatus.CANCELLED);
+        updateOrderStatus(order, OrderStatus.CANCELLED);
 
         // Restore stock if it was reserved
         restoreStock(order);
@@ -540,7 +535,7 @@ public class OrderService {
 
         log.info("Return requested for Order {} by User {}. Reason: {}", orderId, userId, reason);
         order.setReturnReason(reason);
-        self.updateOrderStatus(order, OrderStatus.RETURN_REQUESTED);
+        updateOrderStatus(order, OrderStatus.RETURN_REQUESTED);
     }
 
     @Transactional
@@ -560,7 +555,7 @@ public class OrderService {
         OrderStatus newStatus = approved ? OrderStatus.RETURN_APPROVED : OrderStatus.RETURN_REJECTED;
         log.info("Seller {} processed return for Order {}. Decision: {}", sellerId, orderId, newStatus);
 
-        self.updateOrderStatus(order, newStatus);
+        updateOrderStatus(order, newStatus);
     }
 
     @Transactional
@@ -578,13 +573,12 @@ public class OrderService {
         }
 
         log.info("Seller {} completing return for Order {}. Status -> REFUNDED.", sellerId, orderId);
-        self.updateOrderStatus(order, OrderStatus.REFUNDED);
+        updateOrderStatus(order, OrderStatus.REFUNDED);
 
         // Restore stock since item is returned
         restoreStock(order);
     }
 
-    @Transactional
     public void updateOrderStatus(Order order, OrderStatus newStatus) {
         com.milhub.order_service.service.strategy.OrderStatusStrategy strategy = statusStrategies.stream()
                 .filter(s -> s.supports(newStatus))

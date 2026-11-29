@@ -36,7 +36,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.test.util.ReflectionTestUtils;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -102,8 +101,6 @@ class OrderServiceTest {
                 .cityRef("city1")
                 .branchRef("branch1")
                 .build();
-
-        ReflectionTestUtils.setField(orderService, "self", orderService);
 
         lenient().when(userServiceClient.getSellerProfile(any()))
                 .thenReturn(new com.milhub.order_service.dto.seller.SellerPublicProfileDTO(sellerId, "Test Seller", true));
