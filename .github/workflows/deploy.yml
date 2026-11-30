@@ -105,7 +105,9 @@ jobs:
       # Run full test suite across the Maven reactor before building deployable artifacts.
       # Uses 'verify' (not just 'test') so the build fails on the same lifecycle phase as pr-check.yml.
       - name: Run Tests
-        run: mvn clean verify
+        env:
+          DOCKER_API_VERSION: "1.44"
+        run: mvn clean verify -B -Dapi.version=1.44
 
       # Package all Spring Boot microservices into JAR files (tests already passed above)
       - name: Build All Microservices JARs
