@@ -17,6 +17,7 @@ import java.util.UUID;
 import com.milhub.user_service.dto.user.MilitaryProfileDTO;
 import com.milhub.user_service.dto.seller.SellerProfileDTO;
 import com.milhub.user_service.dto.user.UserResponseDTO;
+import com.milhub.user_service.entity.enums.Role;
 
 /**
  * Service for core user management operations, including profile mapping and
@@ -142,7 +143,7 @@ public class UserService {
     @Transactional
     public User promoteUserToAdmin(UUID userId) {
         User user = getUserById(userId);
-        user.setRole(com.milhub.user_service.entity.enums.Role.ADMIN);
+        user.setRole(Role.ADMIN);
         user.setIsVerified(true);
         return userRepository.save(user);
     }

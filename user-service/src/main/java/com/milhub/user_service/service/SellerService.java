@@ -13,6 +13,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.UUID;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 
 /**
  * Service for handling seller-specific operations like profile retrieval and
@@ -40,8 +43,8 @@ public class SellerService {
                                 profile.getReviewCount() != null ? profile.getReviewCount() : 0,
                                 profile.getUser().getIsVerified(),
                                 profile.getUser().getCreatedAt().toLocalDateTime(),
-                                java.util.Collections.emptyList()))
-                        .sorted(java.util.Comparator.comparing(
+                                Collections.emptyList()))
+                        .sorted(Comparator.comparing(
                                 s -> s.companyName() != null ? s.companyName() : ""))
                         .toList();
         }
@@ -61,7 +64,7 @@ public class SellerService {
 
                 User user = profile.getUser();
 
-                java.util.List<SellerPointDTO> points = profile.getPickupPoints() == null ? new java.util.ArrayList<>()
+                List<SellerPointDTO> points = profile.getPickupPoints() == null ? new ArrayList<>()
                                 : profile.getPickupPoints().stream()
                                                 .map(p -> new SellerPointDTO(
                                                                 p.getId(),

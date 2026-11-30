@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDateTime;
 import java.util.UUID;
+import org.hibernate.Hibernate;
 
 /**
  * Entity representing a review left for a seller by a buyer.
@@ -54,7 +55,7 @@ public class SellerReview {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o == null || getClass() != org.hibernate.Hibernate.getClass(o)) return false;
+        if (o == null || getClass() != Hibernate.getClass(o)) return false;
         SellerReview that = (SellerReview) o;
         return getId() != null && getId().equals(that.getId());
     }

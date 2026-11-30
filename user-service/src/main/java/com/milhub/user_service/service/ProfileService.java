@@ -15,6 +15,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.UUID;
+import java.util.Objects;
 
 /**
  * Service for managing specialized user profiles (Seller, Military) and
@@ -136,19 +137,19 @@ public class ProfileService {
 
         boolean hasChanges = false;
 
-        if (!java.util.Objects.equals(profile.getUnitNumber(), dto.getUnitNumber())) {
+        if (!Objects.equals(profile.getUnitNumber(), dto.getUnitNumber())) {
             profile.setUnitNumber(dto.getUnitNumber());
             hasChanges = true;
         }
-        if (!java.util.Objects.equals(profile.getEdrpou(), dto.getEdrpou())) {
+        if (!Objects.equals(profile.getEdrpou(), dto.getEdrpou())) {
             profile.setEdrpou(dto.getEdrpou());
             hasChanges = true;
         }
-        if (!java.util.Objects.equals(profile.getCommanderName(), dto.getCommanderName())) {
+        if (!Objects.equals(profile.getCommanderName(), dto.getCommanderName())) {
             profile.setCommanderName(dto.getCommanderName());
             hasChanges = true;
         }
-        if (!java.util.Objects.equals(profile.getOfficialAddress(), dto.getOfficialAddress())) {
+        if (!Objects.equals(profile.getOfficialAddress(), dto.getOfficialAddress())) {
             profile.setOfficialAddress(dto.getOfficialAddress());
             hasChanges = true;
         }

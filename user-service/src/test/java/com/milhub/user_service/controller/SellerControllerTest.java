@@ -17,6 +17,7 @@ import java.util.UUID;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import java.time.LocalDateTime;
 
 @ExtendWith(MockitoExtension.class)
 class SellerControllerTest {
@@ -44,7 +45,7 @@ class SellerControllerTest {
     void getSellerProfile_ShouldReturnProfile() {
         UUID sellerId = UUID.randomUUID();
         SellerPublicProfileDTO dto = new SellerPublicProfileDTO(
-                sellerId, "MilCorp", "desc", "logo", 5.0f, 10, true, java.time.LocalDateTime.now(), List.of()
+                sellerId, "MilCorp", "desc", "logo", 5.0f, 10, true, LocalDateTime.now(), List.of()
         );
         when(sellerService.getSellerPublicProfile(sellerId)).thenReturn(dto);
 

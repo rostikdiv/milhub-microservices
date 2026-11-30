@@ -8,6 +8,7 @@ import lombok.*;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
+import org.hibernate.Hibernate;
 
 /**
  * Entity representing a document submitted for user verification purposes.
@@ -53,7 +54,7 @@ public class VerificationDoc {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o == null || getClass() != org.hibernate.Hibernate.getClass(o)) return false;
+        if (o == null || getClass() != Hibernate.getClass(o)) return false;
         VerificationDoc that = (VerificationDoc) o;
         return getId() != null && getId().equals(that.getId());
     }

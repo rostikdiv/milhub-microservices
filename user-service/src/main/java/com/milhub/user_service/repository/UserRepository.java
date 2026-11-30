@@ -8,6 +8,8 @@ import org.springframework.data.jpa.repository.Query;
 
 import java.util.Optional;
 import java.util.UUID;
+import java.util.List;
+import org.springframework.data.repository.query.Param;
 
 /**
  * Repository interface for User entity operations.
@@ -24,11 +26,11 @@ public interface UserRepository extends JpaRepository<User, UUID> {
 
     @EntityGraph(attributePaths = {"sellerProfile", "militaryProfile"})
     @Query("SELECT u FROM User u WHERE u.id = :id")
-    Optional<User> findByIdWithProfiles(@org.springframework.data.repository.query.Param("id") UUID id);
+    Optional<User> findByIdWithProfiles(@Param("id") UUID id);
 
     @EntityGraph(attributePaths = {"sellerProfile", "militaryProfile"})
     @Query("SELECT u FROM User u")
-    java.util.List<User> findAllWithProfiles();
+    List<User> findAllWithProfiles();
 
     /**
      * Efficiently fetches non-verified users who have pending verification documents,
@@ -39,5 +41,5 @@ public interface UserRepository extends JpaRepository<User, UUID> {
            "LEFT JOIN FETCH u.sellerProfile " +
            "LEFT JOIN FETCH u.militaryProfile " +
            "WHERE u.isVerified = false AND d.status = com.milhub.user_service.entity.enums.VerificationStatus.PENDING")
-    java.util.List<User> findUsersWithPendingDocuments();
+    List<User> findUsersWithPendingDocuments();
 }

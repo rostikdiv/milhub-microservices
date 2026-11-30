@@ -38,6 +38,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
+import java.time.LocalDateTime;
 
 @ExtendWith(MockitoExtension.class)
 class VerificationDocServiceTest {
@@ -114,7 +115,7 @@ class VerificationDocServiceTest {
                 .documentType(DocumentType.MILITARY_ID)
                 .docUrl("http://minio/doc.pdf")
                 .status(VerificationStatus.PENDING)
-                .createdAt(java.time.LocalDateTime.now())
+                .createdAt(LocalDateTime.now())
                 .build();
 
         when(docRepository.save(any(VerificationDoc.class))).thenReturn(savedDoc);
@@ -143,7 +144,7 @@ class VerificationDocServiceTest {
                 .documentType(DocumentType.UNIT_ORDER)
                 .docUrl("http://minio/order.pdf")
                 .status(VerificationStatus.PENDING)
-                .createdAt(java.time.LocalDateTime.now())
+                .createdAt(LocalDateTime.now())
                 .build();
 
         when(docRepository.findAllByUserId(currentUserId)).thenReturn(List.of(doc));

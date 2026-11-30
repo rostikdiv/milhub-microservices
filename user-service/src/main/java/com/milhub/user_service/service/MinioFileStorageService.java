@@ -13,6 +13,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.InputStream;
 import java.util.UUID;
+import io.minio.GetObjectArgs;
 
 /**
  * MinIO implementation of FileStorageService for local/docker environments.
@@ -70,7 +71,7 @@ public class MinioFileStorageService implements FileStorageService {
     @SneakyThrows
     public InputStream getFile(String bucketName, String objectName) {
         return minioClient.getObject(
-                io.minio.GetObjectArgs.builder()
+                GetObjectArgs.builder()
                         .bucket(bucketName)
                         .object(objectName)
                         .build());

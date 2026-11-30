@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import lombok.*;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.util.UUID;
+import java.util.List;
+import org.hibernate.Hibernate;
 
 /**
  * Entity representing the extended profile information for a system user
@@ -60,12 +62,12 @@ public class SellerProfile {
     private Boolean autoConfirmOrders = true;
 
     @OneToMany(mappedBy = "sellerProfile", cascade = CascadeType.ALL, orphanRemoval = true)
-    private java.util.List<SellerPoint> pickupPoints;
+    private List<SellerPoint> pickupPoints;
 
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o == null || getClass() != org.hibernate.Hibernate.getClass(o)) return false;
+        if (o == null || getClass() != Hibernate.getClass(o)) return false;
         SellerProfile that = (SellerProfile) o;
         return getId() != null && getId().equals(that.getId());
     }

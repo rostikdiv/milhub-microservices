@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.util.UUID;
+import org.hibernate.Hibernate;
 
 /**
  * Entity representing a physical pickup point managed by a seller.
@@ -56,7 +57,7 @@ public class SellerPoint {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o == null || getClass() != org.hibernate.Hibernate.getClass(o)) return false;
+        if (o == null || getClass() != Hibernate.getClass(o)) return false;
         SellerPoint that = (SellerPoint) o;
         return getId() != null && getId().equals(that.getId());
     }

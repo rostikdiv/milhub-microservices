@@ -14,6 +14,7 @@ import org.springframework.http.ResponseEntity;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import com.milhub.user_service.entity.enums.Role;
 
 @ExtendWith(MockitoExtension.class)
 class AuthenticationControllerTest {
@@ -26,7 +27,7 @@ class AuthenticationControllerTest {
 
     @Test
     void register_ShouldCallService() {
-        RegisterRequest request = new RegisterRequest("Ivan", "Ivanov", "ivan@test.com", "pass123", "+380501112233", com.milhub.user_service.entity.enums.Role.BUYER);
+        RegisterRequest request = new RegisterRequest("Ivan", "Ivanov", "ivan@test.com", "pass123", "+380501112233", Role.BUYER);
         AuthenticationResponse authResponse = AuthenticationResponse.builder().token("jwt-123").build();
 
         when(authService.register(request)).thenReturn(authResponse);

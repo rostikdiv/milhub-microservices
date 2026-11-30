@@ -18,6 +18,8 @@ import java.io.InputStream;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
+import com.milhub.user_service.entity.enums.Role;
+import org.springframework.beans.factory.annotation.Value;
 
 /**
  * Service for managing user verification documents, including upload, deletion,
@@ -31,7 +33,7 @@ public class VerificationDocService {
     private final UserRepository userRepository;
     private final FileStorageService fileStorageService;
 
-    @org.springframework.beans.factory.annotation.Value("${minio.bucket.documents:documents}")
+    @Value("${minio.bucket.documents:documents}")
     private String documentsBucket;
 
     /**
@@ -144,7 +146,7 @@ public class VerificationDocService {
 
         User user = getCurrentUser();
         boolean isOwner = doc.getUser().getId().equals(user.getId());
-        boolean isAdmin = user.getRole() == com.milhub.user_service.entity.enums.Role.ADMIN;
+        boolean isAdmin = user.getRole() == Role.ADMIN;
 
         if (!isOwner && !isAdmin) {
             throw new BusinessException("Access denied");

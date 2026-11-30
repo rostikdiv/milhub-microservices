@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
+import java.util.List;
 
 /**
  * Controller for public-facing seller information and profile management.
@@ -25,7 +26,7 @@ public class SellerController {
      * Retrieves a list of all seller public profiles (for filter dropdowns, etc.)
      */
     @GetMapping
-    public ResponseEntity<java.util.List<SellerPublicProfileDTO>> getAllSellers() {
+    public ResponseEntity<List<SellerPublicProfileDTO>> getAllSellers() {
         return ResponseEntity.ok(sellerService.getAllSellers());
     }
 

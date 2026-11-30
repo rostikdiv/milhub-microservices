@@ -10,6 +10,7 @@ import java.sql.Timestamp;
 import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
+import org.hibernate.Hibernate;
 
 /**
  * Entity representing a system user.
@@ -87,7 +88,7 @@ public class User implements UserDetails {
     private List<VerificationDoc> documents;
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
-    private java.util.List<SavedAddress> savedAddresses;
+    private List<SavedAddress> savedAddresses;
 
     @PrePersist
     protected void onCreate() {
@@ -141,7 +142,7 @@ public class User implements UserDetails {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o == null || getClass() != org.hibernate.Hibernate.getClass(o)) return false;
+        if (o == null || getClass() != Hibernate.getClass(o)) return false;
         User user = (User) o;
         return getId() != null && getId().equals(user.getId());
     }

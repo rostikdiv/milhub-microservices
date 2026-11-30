@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.util.UUID;
+import org.hibernate.Hibernate;
 
 /**
  * Entity representing the extended profile information for a system user
@@ -46,7 +47,7 @@ public class MilitaryProfile {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o == null || getClass() != org.hibernate.Hibernate.getClass(o)) return false;
+        if (o == null || getClass() != Hibernate.getClass(o)) return false;
         MilitaryProfile that = (MilitaryProfile) o;
         return getId() != null && getId().equals(that.getId());
     }

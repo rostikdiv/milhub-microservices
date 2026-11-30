@@ -4,6 +4,7 @@ import com.milhub.user_service.entity.enums.Role;
 import lombok.Builder;
 import lombok.Data;
 import java.util.UUID;
+import com.milhub.user_service.dto.seller.SellerProfileDTO;
 
 /**
  * Data Transfer Object for user response details, including profiles.
@@ -20,6 +21,6 @@ public class UserResponseDTO {
     private Boolean isVerified;
     private String avatarUrl;
 
-    private com.milhub.user_service.dto.seller.SellerProfileDTO sellerProfile;
+    private SellerProfileDTO sellerProfile;
     private MilitaryProfileDTO militaryProfile;
 }

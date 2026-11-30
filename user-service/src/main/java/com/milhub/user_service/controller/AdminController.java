@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.UUID;
+import com.milhub.user_service.entity.User;
 
 @RestController
 @RequestMapping("/api/v1/admin")
@@ -62,7 +63,7 @@ public class AdminController {
     @PostMapping("/users/{userId}/promote")
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     public ResponseEntity<UserResponseDTO> promoteToAdmin(@PathVariable UUID userId) {
-        com.milhub.user_service.entity.User updatedUser = userService.promoteUserToAdmin(userId);
+        User updatedUser = userService.promoteUserToAdmin(userId);
         return ResponseEntity.ok(userService.mapToResponseDTO(updatedUser));
     }
 }
