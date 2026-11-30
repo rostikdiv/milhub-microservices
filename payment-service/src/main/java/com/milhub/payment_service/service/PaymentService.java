@@ -22,6 +22,8 @@ import org.springframework.transaction.event.TransactionalEventListener;
 import java.util.List;
 import java.util.UUID;
 import java.math.BigDecimal;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.retry.annotation.Backoff;
 
 /**
  * Service for managing payment transactions, processing webhooks, and handling
@@ -36,7 +38,7 @@ public class PaymentService {
     private final KafkaProducerService kafkaProducerService;
     private final ApplicationEventPublisher eventPublisher;
 
-    @org.springframework.beans.factory.annotation.Value("${app.base-url:https://milhub-api-gateway-258044247462.us-central1.run.app}")
+    @Value("${app.base-url:https://milhub-api-gateway-258044247462.us-central1.run.app}")
     private String baseUrl;
 
     /**
@@ -102,7 +104,7 @@ public class PaymentService {
      * Processes payment status updates from external webhooks.
      * Triggers a success event via Kafka if the payment is confirmed.
      */
-    @Retryable(retryFor = OptimisticLockingFailureException.class, maxAttempts = 5, backoff = @org.springframework.retry.annotation.Backoff(delay = 100, maxDelay = 500, random = true))
+    @Retryable(retryFor = OptimisticLockingFailureException.class, maxAttempts = 5, backoff = @Backoff(delay = 100, maxDelay = 500, random = true))
     @Transactional
     public void processWebhook(UUID transactionId, String status) {
         log.info("Processing webhook: Transaction={}, Status={}", transactionId, status);
