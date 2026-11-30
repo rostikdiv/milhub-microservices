@@ -5,6 +5,7 @@ import lombok.*;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import java.util.UUID;
+import org.hibernate.Hibernate;
 
 /**
  * Entity representing a specific delivery branch/service point.
@@ -43,7 +44,7 @@ public class Branch {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o == null || getClass() != org.hibernate.Hibernate.getClass(o)) return false;
+        if (o == null || getClass() != Hibernate.getClass(o)) return false;
         Branch branch = (Branch) o;
         return getId() != null && getId().equals(branch.getId());
     }

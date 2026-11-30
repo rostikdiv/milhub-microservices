@@ -4,6 +4,9 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.util.UUID;
+import java.util.ArrayList;
+import java.util.List;
+import org.hibernate.Hibernate;
 
 /**
  * Entity representing a geographic location supported by delivery providers.
@@ -43,12 +46,12 @@ public class Location {
 
     @Builder.Default
     @OneToMany(mappedBy = "location", cascade = CascadeType.ALL, orphanRemoval = true)
-    private java.util.List<Branch> branches = new java.util.ArrayList<>();
+    private List<Branch> branches = new ArrayList<>();
 
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o == null || getClass() != org.hibernate.Hibernate.getClass(o)) return false;
+        if (o == null || getClass() != Hibernate.getClass(o)) return false;
         Location location = (Location) o;
         return getId() != null && getId().equals(location.getId());
     }

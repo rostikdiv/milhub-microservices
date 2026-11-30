@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
+import java.util.UUID;
 
 /**
  * Listener for payment-related events from Kafka.
@@ -29,7 +30,7 @@ public class PaymentEventListener {
             JsonNode jsonNode = objectMapper.readTree(message);
             String orderIdStr = jsonNode.get("orderId").asText();
 
-            shipmentService.createShipment(java.util.UUID.fromString(orderIdStr));
+            shipmentService.createShipment(UUID.fromString(orderIdStr));
 
         } catch (Exception e) {
             log.error("Error processing payment event in Delivery Service", e);

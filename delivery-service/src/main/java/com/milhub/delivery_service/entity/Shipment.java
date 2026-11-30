@@ -9,6 +9,7 @@ import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
+import org.hibernate.Hibernate;
 
 /**
  * Entity representing a shipment record.
@@ -68,7 +69,7 @@ public class Shipment {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o == null || getClass() != org.hibernate.Hibernate.getClass(o)) return false;
+        if (o == null || getClass() != Hibernate.getClass(o)) return false;
         Shipment shipment = (Shipment) o;
         return getId() != null && getId().equals(shipment.getId());
     }

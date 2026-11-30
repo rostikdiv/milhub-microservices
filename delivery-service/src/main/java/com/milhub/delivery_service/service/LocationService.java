@@ -15,6 +15,11 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.UUID;
+import com.milhub.delivery_service.dto.request.BranchCreateDTO;
+import com.milhub.delivery_service.dto.request.BranchUpdateDTO;
+import com.milhub.delivery_service.dto.request.LocationUpdateDTO;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 /**
  * Service for managing geographic locations (cities/regions) and delivery
@@ -50,8 +55,8 @@ public class LocationService {
     }
 
     @Transactional(readOnly = true)
-    public org.springframework.data.domain.Page<LocationResponseDTO> getAllLocations(
-            org.springframework.data.domain.Pageable pageable) {
+    public Page<LocationResponseDTO> getAllLocations(
+            Pageable pageable) {
         return locationRepository.findAll(pageable)
                 .map(loc -> new LocationResponseDTO(
                         loc.getId(), loc.getExternalId(), loc.getNameUkr(), loc.getRegion()));
@@ -98,7 +103,7 @@ public class LocationService {
     }
 
     @Transactional
-    public void addBranchToLocation(UUID locationId, com.milhub.delivery_service.dto.request.BranchCreateDTO dto) {
+    public void addBranchToLocation(UUID locationId, BranchCreateDTO dto) {
         Location location = locationRepository.findById(locationId)
                 .orElseThrow(() -> new ResourceNotFoundException("Location not found")); // ✅
 
@@ -112,7 +117,7 @@ public class LocationService {
     }
 
     @Transactional
-    public void updateLocation(UUID locationId, com.milhub.delivery_service.dto.request.LocationUpdateDTO dto) {
+    public void updateLocation(UUID locationId, LocationUpdateDTO dto) {
         Location location = locationRepository.findById(locationId)
                 .orElseThrow(() -> new ResourceNotFoundException("Location not found")); // ✅
         location.setNameUkr(dto.nameUkr());
@@ -123,7 +128,7 @@ public class LocationService {
     }
 
     @Transactional
-    public void updateBranch(UUID branchId, com.milhub.delivery_service.dto.request.BranchUpdateDTO dto) {
+    public void updateBranch(UUID branchId, BranchUpdateDTO dto) {
         Branch branch = branchRepository.findById(branchId)
                 .orElseThrow(() -> new ResourceNotFoundException("Branch not found")); // ✅
         branch.setBranchNumber(dto.branchNumber());
@@ -147,9 +152,9 @@ public class LocationService {
     }
 
     @Transactional(readOnly = true)
-    public org.springframework.data.domain.Page<BranchResponseDTO> getAllBranches(
+    public Page<BranchResponseDTO> getAllBranches(
             DeliveryProvider provider,
-            org.springframework.data.domain.Pageable pageable) {
+            Pageable pageable) {
 
         return branchRepository.findByLocationProvider(provider, pageable)
                 .map(branch -> new BranchResponseDTO(

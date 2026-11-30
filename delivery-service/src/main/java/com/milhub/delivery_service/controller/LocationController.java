@@ -10,6 +10,12 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.UUID;
+import com.milhub.delivery_service.dto.request.BranchUpdateDTO;
+import com.milhub.delivery_service.dto.request.LocationCreateDTO;
+import com.milhub.delivery_service.dto.request.LocationUpdateDTO;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 
 @RestController
 @RequestMapping("/api/v1/delivery/locations")
@@ -25,8 +31,8 @@ public class LocationController {
      * @return a paginated list of locations
      */
     @GetMapping
-    public ResponseEntity<org.springframework.data.domain.Page<LocationResponseDTO>> getAllLocations(
-            @org.springframework.data.web.PageableDefault(size = 20, sort = "nameUkr") org.springframework.data.domain.Pageable pageable) {
+    public ResponseEntity<Page<LocationResponseDTO>> getAllLocations(
+            @PageableDefault(size = 20, sort = "nameUkr") Pageable pageable) {
         return ResponseEntity.ok(locationService.getAllLocations(pageable));
     }
 
@@ -77,7 +83,7 @@ public class LocationController {
      */
     @PostMapping("/import")
     public ResponseEntity<String> importLocations(
-            @RequestBody List<com.milhub.delivery_service.dto.request.LocationCreateDTO> locations) {
+            @RequestBody List<LocationCreateDTO> locations) {
         locationService.importLocations(locations);
         return ResponseEntity.ok("Imported " + locations.size() + " locations");
     }
@@ -92,7 +98,7 @@ public class LocationController {
     @PutMapping("/{id}")
     public ResponseEntity<Void> updateLocation(
             @PathVariable UUID id,
-            @RequestBody com.milhub.delivery_service.dto.request.LocationUpdateDTO dto) {
+            @RequestBody LocationUpdateDTO dto) {
         locationService.updateLocation(id, dto);
         return ResponseEntity.ok().build();
     }
@@ -117,9 +123,9 @@ public class LocationController {
      * @return a paginated list of branches
      */
     @GetMapping("/branches/all")
-    public ResponseEntity<org.springframework.data.domain.Page<BranchResponseDTO>> getAllBranches(
+    public ResponseEntity<Page<BranchResponseDTO>> getAllBranches(
             @RequestParam DeliveryProvider provider,
-            @org.springframework.data.web.PageableDefault(size = 20) org.springframework.data.domain.Pageable pageable) {
+            @PageableDefault(size = 20) Pageable pageable) {
         return ResponseEntity.ok(locationService.getAllBranches(provider, pageable));
     }
 
@@ -133,7 +139,7 @@ public class LocationController {
     @PutMapping("/branches/{id}")
     public ResponseEntity<Void> updateBranch(
             @PathVariable UUID id,
-            @RequestBody com.milhub.delivery_service.dto.request.BranchUpdateDTO dto) {
+            @RequestBody BranchUpdateDTO dto) {
         locationService.updateBranch(id, dto);
         return ResponseEntity.ok().build();
     }

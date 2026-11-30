@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.UUID;
+import com.milhub.delivery_service.dto.request.WebhookDTO;
 
 @RestController
 @RequestMapping("/api/v1/delivery/shipments")
@@ -64,7 +65,7 @@ public class DeliveryController {
      */
     @PostMapping("/webhook")
     public ResponseEntity<String> processExternalWebhook(
-            @RequestBody com.milhub.delivery_service.dto.request.WebhookDTO request) {
+            @RequestBody WebhookDTO request) {
         shipmentService.processExternalWebhook(request.provider(), request.trackingNumber(), request.rawStatus());
         return ResponseEntity.ok("Webhook processed successfully");
     }

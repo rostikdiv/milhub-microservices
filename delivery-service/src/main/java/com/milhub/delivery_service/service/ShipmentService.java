@@ -20,6 +20,11 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
+import com.milhub.delivery_service.dto.request.ReturnShipmentRequestDTO;
+import com.milhub.delivery_service.dto.response.ReturnShipmentResponseDTO;
+import com.milhub.delivery_service.entity.enums.ShipmentType;
+import java.math.BigDecimal;
+import java.util.concurrent.CompletableFuture;
 
 /**
  * Service for managing the lifecycle of shipments.
@@ -143,15 +148,15 @@ public class ShipmentService {
     }
 
     @Transactional
-    public com.milhub.delivery_service.dto.response.ReturnShipmentResponseDTO createReturnShipment(
-            com.milhub.delivery_service.dto.request.ReturnShipmentRequestDTO request) {
+    public ReturnShipmentResponseDTO createReturnShipment(
+            ReturnShipmentRequestDTO request) {
         log.info("Creating RETURN shipment for Order: {}", request.orderId());
 
         // 1. Create return shipment entity
         Shipment shipment = Shipment.builder()
                 .orderId(request.orderId())
                 .status(DeliveryStatus.PREPARING)
-                .type(com.milhub.delivery_service.entity.enums.ShipmentType.RETURN)
+                .type(ShipmentType.RETURN)
                 .deliveryDetails(request.returnAddress())
                 .trackingNumber("RET-" + System.currentTimeMillis())
                 .build();
@@ -160,23 +165,23 @@ public class ShipmentService {
         log.info("✅ Return shipment created: {}", shipment.getId());
 
         // 2. Calculate shipping cost (Temporary logic)
-        java.math.BigDecimal shippingCost = java.math.BigDecimal.valueOf(70.0); // Base price
+        BigDecimal shippingCost = BigDecimal.valueOf(70.0); // Base price
         if (request.weight() != null && request.weight() > 2.0) {
-            shippingCost = shippingCost.add(java.math.BigDecimal.valueOf((request.weight() - 2.0) * 10)); // +10 UAH per kg
+            shippingCost = shippingCost.add(BigDecimal.valueOf((request.weight() - 2.0) * 10)); // +10 UAH per kg
                                                                                                           // over 2 kg
         }
 
         // 3. Start delivery simulation
         simulateDelivery(shipment.getId());
 
-        return new com.milhub.delivery_service.dto.response.ReturnShipmentResponseDTO(
+        return new ReturnShipmentResponseDTO(
                 shipment.getId(),
                 shipment.getTrackingNumber(),
                 shippingCost);
     }
 
     private void simulateDelivery(UUID shipmentId) {
-        java.util.concurrent.CompletableFuture.runAsync(() -> {
+        CompletableFuture.runAsync(() -> {
             try {
                 Thread.sleep(5000); // 5 seconds delay
                 log.info("🚚 Simulating delivery for shipment: {}", shipmentId);
