@@ -31,6 +31,10 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import com.milhub.order_service.client.UserServiceClient;
+import com.milhub.order_service.entity.enums.DeliveryProvider;
+import com.milhub.order_service.service.strategy.DefaultOrderStatusStrategy;
+import com.milhub.order_service.service.strategy.OrderStatusStrategy;
 
 /**
  * Core service for managing orders, including creation, stock reduction,
@@ -45,11 +49,11 @@ public class OrderService {
     private final ProductIntegrationService productIntegrationService;
     private final PaymentIntegrationService paymentIntegrationService;
     private final UserContextService userContext;
-    private final com.milhub.order_service.client.UserServiceClient userServiceClient;
+    private final UserServiceClient userServiceClient;
     private final NotificationIntegrationService notificationIntegrationService;
     private final InventoryIntegrationService inventoryIntegrationService;
-    private final java.util.List<com.milhub.order_service.service.strategy.OrderStatusStrategy> statusStrategies;
-    private final com.milhub.order_service.service.strategy.DefaultOrderStatusStrategy defaultStatusStrategy;
+    private final List<OrderStatusStrategy> statusStrategies;
+    private final DefaultOrderStatusStrategy defaultStatusStrategy;
 
     @Transactional
     public PaymentResponseDTO createOrder(OrderRequestDTO request) {
@@ -478,7 +482,7 @@ public class OrderService {
             }
         } else if (details.type() == DeliveryType.COURIER) {
             boolean isSellerDelivery = details
-                    .provider() == com.milhub.order_service.entity.enums.DeliveryProvider.SELLER;
+                    .provider() == DeliveryProvider.SELLER;
             // For Seller delivery, cityRef is not required (we use text address). For
             // NP/UP, cityRef is needed.
             if ((!isSellerDelivery && details.cityRef() == null) || details.street() == null
@@ -580,7 +584,7 @@ public class OrderService {
     }
 
     public void updateOrderStatus(Order order, OrderStatus newStatus) {
-        com.milhub.order_service.service.strategy.OrderStatusStrategy strategy = statusStrategies.stream()
+        OrderStatusStrategy strategy = statusStrategies.stream()
                 .filter(s -> s.supports(newStatus))
                 .findFirst()
                 .orElse(defaultStatusStrategy);

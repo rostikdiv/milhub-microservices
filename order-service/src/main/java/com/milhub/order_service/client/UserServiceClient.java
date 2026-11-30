@@ -6,6 +6,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import java.util.UUID;
+import com.milhub.order_service.dto.seller.SellerPublicProfileDTO;
+import org.springframework.web.bind.annotation.RequestBody;
 
 /**
  * Feign client for the User Service (Seller management).
@@ -14,10 +16,10 @@ import java.util.UUID;
 public interface UserServiceClient {
 
     @GetMapping("/{id}")
-    com.milhub.order_service.dto.seller.SellerPublicProfileDTO getSellerProfile(@PathVariable("id") UUID id);
+    SellerPublicProfileDTO getSellerProfile(@PathVariable("id") UUID id);
 
     @PostMapping("/internal/{id}/sales/increment")
-    void incrementSales(@PathVariable("id") UUID id, @org.springframework.web.bind.annotation.RequestBody(required = false) String body);
+    void incrementSales(@PathVariable("id") UUID id, @RequestBody(required = false) String body);
 
     @GetMapping("/internal/{id}/auto-confirm")
     Boolean getAutoConfirm(@PathVariable("id") UUID id);

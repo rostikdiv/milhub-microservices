@@ -49,6 +49,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
+import com.milhub.order_service.dto.seller.SellerPublicProfileDTO;
+import com.milhub.order_service.service.strategy.DefaultOrderStatusStrategy;
+import com.milhub.order_service.service.strategy.OrderStatusStrategy;
 
 @ExtendWith(MockitoExtension.class)
 class OrderServiceTest {
@@ -68,9 +71,9 @@ class OrderServiceTest {
     @Mock
     private InventoryIntegrationService inventoryIntegrationService;
     @Mock
-    private java.util.List<com.milhub.order_service.service.strategy.OrderStatusStrategy> statusStrategies;
+    private List<OrderStatusStrategy> statusStrategies;
     @Spy
-    private com.milhub.order_service.service.strategy.DefaultOrderStatusStrategy defaultStatusStrategy;
+    private DefaultOrderStatusStrategy defaultStatusStrategy;
 
     @InjectMocks
     private OrderService orderService;
@@ -103,7 +106,7 @@ class OrderServiceTest {
                 .build();
 
         lenient().when(userServiceClient.getSellerProfile(any()))
-                .thenReturn(new com.milhub.order_service.dto.seller.SellerPublicProfileDTO(sellerId, "Test Seller", true));
+                .thenReturn(new SellerPublicProfileDTO(sellerId, "Test Seller", true));
     }
 
     private void setupSecurityContext(String... authorities) {
@@ -638,9 +641,9 @@ class OrderServiceTest {
         Order order = new Order();
         order.setId(orderId);
         order.setItems(List.of());
-        when(orderRepository.findAll(any(org.springframework.data.domain.Pageable.class))).thenReturn(new org.springframework.data.domain.PageImpl<>(List.of(order)));
+        when(orderRepository.findAll(any(Pageable.class))).thenReturn(new PageImpl<>(List.of(order)));
 
-        var result = orderService.getAllOrders(org.springframework.data.domain.Pageable.unpaged());
+        var result = orderService.getAllOrders(Pageable.unpaged());
 
         assertThat(result).hasSize(1);
     }
@@ -673,7 +676,7 @@ class OrderServiceTest {
     void createOrder_SellerProfileNotVerified_ThrowsBusinessException() {
         mockUserContext(true);
         when(userServiceClient.getSellerProfile(sellerId))
-                .thenReturn(new com.milhub.order_service.dto.seller.SellerPublicProfileDTO(sellerId, "Unverified Seller", false));
+                .thenReturn(new SellerPublicProfileDTO(sellerId, "Unverified Seller", false));
 
         OrderItemRequestDTO itemRequest = new OrderItemRequestDTO(productId, 1);
         OrderRequestDTO request = new OrderRequestDTO(List.of(itemRequest), validDeliveryDetails, PaymentMethod.CARD);

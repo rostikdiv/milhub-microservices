@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.UUID;
+import java.math.BigDecimal;
 
 @Service
 @RequiredArgsConstructor
@@ -31,11 +32,11 @@ public class PaymentIntegrationService {
     }
 
     @CircuitBreaker(name = "paymentService", fallbackMethod = "refundPaymentFallback")
-    public void refundPayment(UUID orderId, java.math.BigDecimal amount) {
+    public void refundPayment(UUID orderId, BigDecimal amount) {
         paymentServiceClient.refundPayment(orderId, amount, "");
     }
 
-    public void refundPaymentFallback(UUID orderId, java.math.BigDecimal amount, Throwable t) {
+    public void refundPaymentFallback(UUID orderId, BigDecimal amount, Throwable t) {
         log.error("Payment service unavailable during refund for order {}", orderId, t);
         throw new BusinessException("Unable to process refund: payment service is unavailable.");
     }

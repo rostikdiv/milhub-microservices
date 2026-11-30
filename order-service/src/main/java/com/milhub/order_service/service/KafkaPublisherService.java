@@ -6,6 +6,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Profile;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
+import com.milhub.order_service.dto.event.RefundApprovedEventDTO;
 
 /**
  * Service responsible for publishing events to Kafka topics.
@@ -48,7 +49,7 @@ public class KafkaPublisherService {
      *
      * @param event The RefundApprovedEventDTO to be sent.
      */
-    public void sendRefundApprovedEvent(com.milhub.order_service.dto.event.RefundApprovedEventDTO event) {
+    public void sendRefundApprovedEvent(RefundApprovedEventDTO event) {
         log.info("Sending refund event to Kafka topic '{}': {}", REFUND_TOPIC, event.orderId());
         try {
             kafkaTemplate.send(REFUND_TOPIC, event.orderId().toString(), event);

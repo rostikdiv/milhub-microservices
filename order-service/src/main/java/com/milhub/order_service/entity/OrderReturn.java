@@ -9,6 +9,7 @@ import lombok.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
+import org.hibernate.Hibernate;
 
 /**
  * Entity representing a product return request for an order.
@@ -101,7 +102,7 @@ public class OrderReturn {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o == null || getClass() != org.hibernate.Hibernate.getClass(o)) return false;
+        if (o == null || getClass() != Hibernate.getClass(o)) return false;
         OrderReturn that = (OrderReturn) o;
         return getId() != null && getId().equals(that.getId());
     }

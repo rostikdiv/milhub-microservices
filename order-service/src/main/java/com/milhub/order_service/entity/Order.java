@@ -11,6 +11,8 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import com.milhub.order_service.entity.enums.PaymentMethod;
+import org.hibernate.Hibernate;
 
 /**
  * Entity representing an order.
@@ -50,7 +52,7 @@ public class Order {
 
     @Enumerated(EnumType.STRING)
     @ToString.Include
-    private com.milhub.order_service.entity.enums.PaymentMethod paymentMethod;
+    private PaymentMethod paymentMethod;
 
     @ToString.Include
     private LocalDateTime createdAt;
@@ -83,7 +85,7 @@ public class Order {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o == null || getClass() != org.hibernate.Hibernate.getClass(o)) return false;
+        if (o == null || getClass() != Hibernate.getClass(o)) return false;
         Order order = (Order) o;
         return getId() != null && getId().equals(order.getId());
     }

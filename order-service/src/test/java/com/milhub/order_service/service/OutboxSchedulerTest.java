@@ -16,6 +16,8 @@ import java.util.UUID;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.springframework.test.util.ReflectionTestUtils;
 
 @ExtendWith(MockitoExtension.class)
 class OutboxSchedulerTest {
@@ -29,9 +31,9 @@ class OutboxSchedulerTest {
     @InjectMocks
     private OutboxScheduler outboxScheduler;
 
-    @org.junit.jupiter.api.BeforeEach
+    @BeforeEach
     void setUp() {
-        org.springframework.test.util.ReflectionTestUtils.setField(outboxScheduler, "kafkaPublisherService", kafkaPublisherService);
+        ReflectionTestUtils.setField(outboxScheduler, "kafkaPublisherService", kafkaPublisherService);
     }
 
     @Test

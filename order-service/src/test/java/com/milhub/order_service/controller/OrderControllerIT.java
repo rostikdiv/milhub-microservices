@@ -49,11 +49,14 @@ import org.springframework.boot.testcontainers.service.connection.ServiceConnect
 import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
+import com.milhub.order_service.dto.seller.SellerPublicProfileDTO;
+import com.milhub.order_service.entity.OrderItem;
+import org.springframework.test.context.TestPropertySource;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @AutoConfigureMockMvc
 @Testcontainers
-@org.springframework.test.context.TestPropertySource(properties = {
+@TestPropertySource(properties = {
     "spring.kafka.listener.auto-startup=false",
     "eureka.client.enabled=false"
 })
@@ -119,7 +122,7 @@ class OrderControllerIT {
 
         ProductResponseDTO product = new ProductResponseDTO(productId, "Test Item", BigDecimal.valueOf(100), "PUBLIC", 10, sellerId);
         when(productIntegrationService.getProductById(productId)).thenReturn(product);
-        when(userServiceClient.getSellerProfile(any())).thenReturn(new com.milhub.order_service.dto.seller.SellerPublicProfileDTO(sellerId, "Company", true));
+        when(userServiceClient.getSellerProfile(any())).thenReturn(new SellerPublicProfileDTO(sellerId, "Company", true));
 
         PaymentResponseDTO paymentResponse = new PaymentResponseDTO(UUID.randomUUID(), "PENDING", "http://pay.url");
         when(paymentIntegrationService.initPayment(any(PaymentRequestDTO.class))).thenReturn(paymentResponse);
@@ -276,7 +279,7 @@ class OrderControllerIT {
                 .deliveryInfo(deliveryDetails)
                 .build();
 
-        com.milhub.order_service.entity.OrderItem item = com.milhub.order_service.entity.OrderItem.builder()
+        OrderItem item = OrderItem.builder()
                 .order(order)
                 .productId(productId)
                 .quantity(1)
