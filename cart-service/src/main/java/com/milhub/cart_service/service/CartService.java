@@ -20,6 +20,7 @@ import java.math.BigDecimal;
 import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import org.springframework.retry.annotation.Backoff;
 
 /**
  * Core service for shopping cart management.
@@ -86,7 +87,7 @@ public class CartService {
      * @param userId The unique ID of the user.
      * @return The synchronized cart.
      */
-    @Retryable(retryFor = OptimisticLockingFailureException.class, maxAttempts = 10, backoff = @org.springframework.retry.annotation.Backoff(delay = 50, maxDelay = 300, random = true))
+    @Retryable(retryFor = OptimisticLockingFailureException.class, maxAttempts = 10, backoff = @Backoff(delay = 50, maxDelay = 300, random = true))
     public Cart getCart(UUID userId) {
         Cart cart = cartRepository.findById(userId)
                 .orElse(Cart.builder()
@@ -195,7 +196,7 @@ public class CartService {
      * @param itemDto The requested item details.
      * @return The updated cart.
      */
-    @Retryable(retryFor = OptimisticLockingFailureException.class, maxAttempts = 10, backoff = @org.springframework.retry.annotation.Backoff(delay = 50, maxDelay = 300, random = true))
+    @Retryable(retryFor = OptimisticLockingFailureException.class, maxAttempts = 10, backoff = @Backoff(delay = 50, maxDelay = 300, random = true))
     public Cart addItemToCart(UUID userId, CartItemRequestDTO itemDto) {
         ProductResponseDTO product;
         try {
@@ -271,7 +272,7 @@ public class CartService {
      * @param productIdStr Product UUID string.
      * @return The updated cart.
      */
-    @Retryable(retryFor = OptimisticLockingFailureException.class, maxAttempts = 10, backoff = @org.springframework.retry.annotation.Backoff(delay = 50, maxDelay = 300, random = true))
+    @Retryable(retryFor = OptimisticLockingFailureException.class, maxAttempts = 10, backoff = @Backoff(delay = 50, maxDelay = 300, random = true))
     public Cart removeItemFromCart(UUID userId, String productIdStr) {
         UUID productId = UUID.fromString(productIdStr);
         Cart cart = cartRepository.findById(userId)
@@ -305,7 +306,7 @@ public class CartService {
      *
      * @param userId The user's unique ID.
      */
-    @Retryable(retryFor = OptimisticLockingFailureException.class, maxAttempts = 10, backoff = @org.springframework.retry.annotation.Backoff(delay = 50, maxDelay = 300, random = true))
+    @Retryable(retryFor = OptimisticLockingFailureException.class, maxAttempts = 10, backoff = @Backoff(delay = 50, maxDelay = 300, random = true))
     public void clearCart(UUID userId) {
         if (cartRepository.existsById(userId)) {
             cartRepository.deleteById(userId);

@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.UUID;
+import com.milhub.cart_service.client.ProductServiceClient;
 
 /**
  * Service for interacting with the Product Service.
@@ -18,7 +19,7 @@ import java.util.UUID;
 @Slf4j
 public class ProductServiceIntegration {
 
-    private final com.milhub.cart_service.client.ProductServiceClient productServiceClient;
+    private final ProductServiceClient productServiceClient;
 
     /**
      * Retrieves a product by its unique ID.
