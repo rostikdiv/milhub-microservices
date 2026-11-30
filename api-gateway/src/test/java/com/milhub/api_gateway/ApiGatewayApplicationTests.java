@@ -2,6 +2,7 @@ package com.milhub.api_gateway;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.junit.jupiter.api.Assertions;
 
 @SpringBootTest
 class ApiGatewayApplicationTests {
@@ -13,6 +14,6 @@ class ApiGatewayApplicationTests {
 	@Test
 	void testApplicationInstantiation() {
 		ApiGatewayApplication app = new ApiGatewayApplication();
-		org.junit.jupiter.api.Assertions.assertNotNull(app);
+		Assertions.assertNotNull(app);
 	}
 }

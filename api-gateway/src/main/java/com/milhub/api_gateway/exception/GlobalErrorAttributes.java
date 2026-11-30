@@ -9,6 +9,8 @@ import org.springframework.web.reactive.function.server.ServerRequest;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Map;
+import java.net.ConnectException;
+import org.springframework.web.server.ResponseStatusException;
 
 /**
  * Custom error attribute provider to standardize error responses across the API
@@ -30,13 +32,13 @@ public class GlobalErrorAttributes extends DefaultErrorAttributes {
         // Determine the HTTP status code based on the exception type
         int status = (int) map.getOrDefault("status", 500);
 
-        if (error instanceof org.springframework.web.server.ResponseStatusException) {
-            status = ((org.springframework.web.server.ResponseStatusException) error).getStatusCode().value();
+        if (error instanceof ResponseStatusException) {
+            status = ((ResponseStatusException) error).getStatusCode().value();
         } else if (error.getMessage() != null
                 && (error.getMessage().contains("Unauthorized") || error.getMessage().contains("Jwt"))) {
             status = HttpStatus.UNAUTHORIZED.value();
             map.put("error", "Unauthorized");
-        } else if (error instanceof java.net.ConnectException) {
+        } else if (error instanceof ConnectException) {
             status = HttpStatus.SERVICE_UNAVAILABLE.value();
             map.put("error", "Service Unavailable");
             map.put("message", "Microservice is down or unreachable");
