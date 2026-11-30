@@ -9,6 +9,8 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.jpa.repository.EntityGraph;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.Collection;
+import java.util.List;
 
 public interface ProductRepository extends JpaRepository<Product, UUID>, JpaSpecificationExecutor<Product> {
     
@@ -22,5 +24,5 @@ public interface ProductRepository extends JpaRepository<Product, UUID>, JpaSpec
 
     // Batch retrieval with both associations safely fetched via single JOIN (no pagination)
     @EntityGraph(attributePaths = {"category", "imageUrls"})
-    java.util.List<Product> findAllByIdIn(java.util.Collection<UUID> ids);
+    List<Product> findAllByIdIn(Collection<UUID> ids);
 }

@@ -5,6 +5,10 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.util.StringUtils;
 
 import java.math.BigDecimal;
+import com.milhub.product_service.entity.enums.AccessLevel;
+import jakarta.persistence.criteria.Path;
+import jakarta.persistence.criteria.Predicate;
+import java.util.UUID;
 
 public class ProductSpecification {
 
@@ -18,7 +22,7 @@ public class ProductSpecification {
             String search,
             Boolean isAvailable,
             Double minRating,
-            java.util.UUID sellerId,
+            UUID sellerId,
             String accessLevel
     ) {
         Specification<Product> spec = (root, query, cb) -> cb.conjunction();
@@ -26,11 +30,11 @@ public class ProductSpecification {
         // 1. Filter by category (including subcategories)
         if (categoryId != null) {
             spec = spec.and((root, query, cb) -> {
-                jakarta.persistence.criteria.Path<Object> categoryPath = root.get("category");
-                jakarta.persistence.criteria.Predicate isCategory = cb.equal(categoryPath.get("id"), categoryId);
+                Path<Object> categoryPath = root.get("category");
+                Predicate isCategory = cb.equal(categoryPath.get("id"), categoryId);
                 
-                jakarta.persistence.criteria.Path<Object> parentPath = categoryPath.get("parent");
-                jakarta.persistence.criteria.Predicate isParentCategory = cb.equal(parentPath.get("id"), categoryId);
+                Path<Object> parentPath = categoryPath.get("parent");
+                Predicate isParentCategory = cb.equal(parentPath.get("id"), categoryId);
                 
                 return cb.or(isCategory, isParentCategory);
             });
@@ -72,7 +76,7 @@ public class ProductSpecification {
         // 8. Access Level (clearance)
         if (accessLevel != null && !accessLevel.isBlank()) {
             spec = spec.and((root, query, cb) -> cb.equal(root.get("accessLevel"),
-                    com.milhub.product_service.entity.enums.AccessLevel.valueOf(accessLevel.toUpperCase())));
+                    AccessLevel.valueOf(accessLevel.toUpperCase())));
         }
 
         return spec;

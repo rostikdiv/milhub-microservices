@@ -3,6 +3,7 @@ package com.milhub.product_service.entity;
 import jakarta.persistence.*;
 import lombok.*;
 import java.util.List;
+import org.hibernate.Hibernate;
 
 /**
  * Entity representing a product category.
@@ -43,7 +44,7 @@ public class Category {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o == null || getClass() != org.hibernate.Hibernate.getClass(o)) return false;
+        if (o == null || getClass() != Hibernate.getClass(o)) return false;
         Category category = (Category) o;
         return getId() != null && getId().equals(category.getId());
     }

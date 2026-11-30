@@ -9,6 +9,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 import java.util.Map;
+import org.springframework.beans.factory.annotation.Value;
 
 /**
  * Controller for handling product image uploads.
@@ -20,7 +21,7 @@ public class ImageUploadController {
 
     private final FileStorageService fileStorageService;
 
-    @org.springframework.beans.factory.annotation.Value("${minio.bucket.products:products}")
+    @Value("${minio.bucket.products:products}")
     private String productsBucket;
 
     /**
